@@ -21,7 +21,7 @@ FROM base as build
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /go/bin/enigma cmd/enigma/*.go
 
 
-FROM alpine:3.10 as release
+FROM alpine:3.25 as release
 
 COPY --from=build /go/bin/enigma /usr/bin/enigma
 
